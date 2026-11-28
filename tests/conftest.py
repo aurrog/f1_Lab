@@ -20,7 +20,7 @@ def repository(tmp_path):
 @pytest.fixture
 def api_app():
     app=FastAPI()
-    app.include_router(router, prefix='api/v1')
+    app.include_router(router, prefix='/api/v1')
 
     return app
 

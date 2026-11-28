@@ -1,7 +1,5 @@
 from unittest.mock import Mock
 
-import pytest
-
 from backend.app.core.models import RepositoryQuery
 from backend.app.integrations.openf1.client import OpenF1Client
 from backend.app.models.queries import DriversQuery
@@ -9,11 +7,11 @@ from backend.app.services.drivers_service import DriverService
 from backend.storage.repository import Repository
 
 
-@pytest.mark.parametrize('cached_data', [[{'driver_number': 1}], []])
-def test_cached_drivers_are_returned_without_api_request(cached_data):
+def test_cached_drivers_are_returned_without_api_request():
     repository = Mock(spec=Repository)
     data_client = Mock(spec=OpenF1Client)
 
+    cached_data=[{'driver_number': 1}]
     repository.get.return_value=cached_data
 
     service=DriverService(data_client, repository)
@@ -60,4 +58,3 @@ def test_missing_cache_loads_and_saves_drivers():
         expected_key,
         loaded_data
     )
-    

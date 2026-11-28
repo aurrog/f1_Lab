@@ -45,3 +45,103 @@
 2026-11-20 13:32:48,752 | INFO | backend.app.integrations.openf1.client | OpenF1 request completed: endpoint=laps status=200 duration=16.812s
 2026-11-20 13:36:42,944 | INFO | backend.app.services.laps_service | Getting laps: session_key=11234 driver_number=12
 2026-11-20 13:36:42,950 | DEBUG | backend.app.services.laps_service | Cache hit: session_key=11234 driver_number=12
+2026-11-28 12:58:11,903 | INFO | backend.app.services.races_service | Getting races: year=2026
+2026-11-28 12:58:11,904 | DEBUG | backend.app.services.races_service | Cache hit: year=2026
+2026-11-28 12:58:31,772 | INFO | backend.app.services.laps_service | Getting laps: session_key=11234 driver_number=12
+2026-11-28 12:58:31,774 | DEBUG | backend.app.services.laps_service | Cache hit: session_key=11234 driver_number=12
+2026-11-28 20:09:23,803 | INFO | backend.app.services.races_service | Getting races: year=2026
+2026-11-28 20:09:23,804 | DEBUG | backend.app.services.races_service | Cache hit: year=2026
+2026-11-28 20:09:42,730 | INFO | backend.app.services.laps_service | Getting laps: session_key=11261 driver_number=2
+2026-11-28 20:09:42,731 | INFO | backend.app.services.laps_service | Cache miss: session_key=11261 driver_number=2
+2026-11-28 20:09:42,731 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:09:42,742 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:09:43,216 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11261&driver_number=2 HTTP/1.1" 404 30
+2026-11-28 20:09:43,217 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 27, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11261&driver_number=2
+2026-11-28 20:09:52,323 | INFO | backend.app.services.laps_service | Getting laps: session_key=11261 driver_number=3
+2026-11-28 20:09:52,324 | INFO | backend.app.services.laps_service | Cache miss: session_key=11261 driver_number=3
+2026-11-28 20:09:52,324 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:09:52,325 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:09:52,854 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11261&driver_number=3 HTTP/1.1" 404 30
+2026-11-28 20:09:52,855 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 27, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11261&driver_number=3
+2026-11-28 20:09:56,538 | INFO | backend.app.services.laps_service | Getting laps: session_key=11261 driver_number=1
+2026-11-28 20:09:56,538 | INFO | backend.app.services.laps_service | Cache miss: session_key=11261 driver_number=1
+2026-11-28 20:09:56,538 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:09:56,542 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:09:56,903 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11261&driver_number=1 HTTP/1.1" 404 30
+2026-11-28 20:09:56,904 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 27, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11261&driver_number=1
+2026-11-28 20:11:06,851 | INFO | backend.app.services.drivers_service | Getting drivers: session_key=11315
+2026-11-28 20:11:06,852 | INFO | backend.app.services.drivers_service | Cache miss: session_key=11315
+2026-11-28 20:11:06,852 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=drivers
+2026-11-28 20:11:06,853 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:11:07,328 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/drivers?session_key=11315 HTTP/1.1" 200 None
+2026-11-28 20:11:07,329 | INFO | backend.app.integrations.openf1.client | OpenF1 request completed: endpoint=drivers status=200 duration=0.477s
+2026-11-28 20:11:24,484 | INFO | backend.app.services.laps_service | Getting laps: session_key=11261 driver_number=5
+2026-11-28 20:11:24,484 | INFO | backend.app.services.laps_service | Cache miss: session_key=11261 driver_number=5
+2026-11-28 20:11:24,484 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:11:24,486 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:11:25,159 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11261&driver_number=5 HTTP/1.1" 404 30
+2026-11-28 20:11:25,160 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 27, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11261&driver_number=5
+2026-11-28 20:11:59,927 | INFO | backend.app.services.telemetry_service | Getting telemetry: session_key=11315 driver_number=6
+2026-11-28 20:11:59,928 | INFO | backend.app.services.telemetry_service | Cache miss: session_key=11315 driver_number=6
+2026-11-28 20:11:59,928 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=location
+2026-11-28 20:11:59,929 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:12:01,831 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/location?session_key=11315&driver_number=6 HTTP/1.1" 200 None
+2026-11-28 20:12:02,194 | INFO | backend.app.integrations.openf1.client | OpenF1 request completed: endpoint=location status=200 duration=2.266s
+2026-11-28 20:12:02,195 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=car_data
+2026-11-28 20:12:02,196 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:12:04,148 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/car_data?session_key=11315&driver_number=6 HTTP/1.1" 200 None
+2026-11-28 20:12:04,428 | INFO | backend.app.integrations.openf1.client | OpenF1 request completed: endpoint=car_data status=200 duration=2.233s
+2026-11-28 20:14:20,153 | INFO | backend.app.services.laps_service | Getting laps: session_key=11111 driver_number=1
+2026-11-28 20:14:20,156 | INFO | backend.app.services.laps_service | Cache miss: session_key=11111 driver_number=1
+2026-11-28 20:14:20,157 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:14:20,158 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:14:20,860 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11111&driver_number=1 HTTP/1.1" 404 30
+2026-11-28 20:14:20,861 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 27, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11111&driver_number=1
+2026-11-28 20:18:23,285 | INFO | backend.app.services.laps_service | Getting laps: session_key=11111 driver_number=1
+2026-11-28 20:18:23,285 | INFO | backend.app.services.laps_service | Cache miss: session_key=11111 driver_number=1
+2026-11-28 20:18:23,285 | INFO | backend.app.integrations.openf1.client | Openf1 request started: endpoint=laps
+2026-11-28 20:18:23,292 | DEBUG | urllib3.connectionpool | Starting new HTTPS connection (1): api.openf1.org:443
+2026-11-28 20:18:23,577 | DEBUG | urllib3.connectionpool | https://api.openf1.org:443 "GET /v1/laps?session_key=11111&driver_number=1 HTTP/1.1" 404 30
+2026-11-28 20:18:23,577 | ERROR | backend.app.integrations.openf1.client | Openf1 request failed: endpoint=laps
+Traceback (most recent call last):
+  File "/Users/max/Projects/f1_lab/backend/app/integrations/openf1/client.py", line 29, in api_request
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/max/Projects/f1_lab/.venv/lib/python3.14/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.openf1.org/v1/laps?session_key=11111&driver_number=1

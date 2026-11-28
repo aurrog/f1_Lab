@@ -1,6 +1,6 @@
 import logging
 
-from backend.app.integrations.contrant import F1Client
+from backend.app.integrations.contract import F1Client
 from backend.storage.contracts import BaseRepository
 from backend.app.models.queries import DriversQuery
 from backend.app.core.models import RepositoryQuery
@@ -32,4 +32,3 @@ class DriverService:
         self.file_repository.write(repository_query.get_id(), data_loaded)
 
         return data_loaded
-    

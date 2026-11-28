@@ -2,7 +2,7 @@ import logging
 
 from backend.app.models.queries import RacesQuery
 from backend.app.core.models import RepositoryQuery
-from backend.app.integrations.contrant import F1Client
+from backend.app.integrations.contract import F1Client
 from backend.storage.contracts import BaseRepository
 
 

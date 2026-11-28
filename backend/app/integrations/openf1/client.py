@@ -3,6 +3,8 @@ import logging
 import time
 # import pandas as pd
 
+from backend.app.integrations.contract import LapsNotFoundError
+
 
 logger = logging.getLogger(__name__)
 
@@ -30,6 +32,12 @@ class OpenF1Client:
         except requests.exceptions.RequestException:
             logger.exception('Openf1 request failed: endpoint=%s', request_name)
             raise
+
+        if not isinstance(data, list) or any(
+            not isinstance(row, dict) or any(row.get(field) != value for field, value in params.items())
+            for row in data
+        ):
+            raise ValueError(f'Invalid OpenF1 response for {request_name}')
 
         elapsed=time.perf_counter()-start
         
@@ -59,9 +67,31 @@ class OpenF1Client:
         data=self.api_request('drivers', params)
         return data
 
+
     def get_laps(self, session_key, driver_number):
         params={
             'session_key': session_key,
             'driver_number': driver_number,
         }
-        return self.api_request('laps', params)
+        try:
+            return self.api_request('laps', params)
+        except requests.exceptions.HTTPError as error:
+            if error.response is not None and error.response.status_code == 404:
+                raise LapsNotFoundError from error
+            raise
+
+
+    def get_location(self, session_key, driver_number):
+        params={
+            'session_key': session_key,
+            'driver_number': driver_number,
+        }
+        return self.api_request('location', params)
+
+
+    def get_car_data(self, session_key, driver_number):
+        params={
+            'session_key': session_key,
+            'driver_number': driver_number,
+        }
+        return self.api_request('car_data', params)

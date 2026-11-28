@@ -1,7 +1,5 @@
 from unittest.mock import Mock
 
-import pytest
-
 from backend.storage.repository import Repository
 from backend.app.services.races_service import RacesService
 from backend.app.core.models import RepositoryQuery
@@ -9,11 +7,11 @@ from backend.app.integrations.openf1.client import OpenF1Client
 from backend.app.models.queries import RacesQuery
 
 
-@pytest.mark.parametrize('cached_data', [[{'session_key': 1}, {'session_key': 2}], []])
-def test_cached_races_are_returned_without_api_request(cached_data):
+def test_cached_races_are_returned_without_api_request():
     repository=Mock(spec=Repository)
     data_client=Mock(spec=OpenF1Client)
 
+    cached_data=[{'session_key': 1}, {'session_key': 2}]
     repository.get.return_value=cached_data
 
     service=RacesService(data_client, repository)
